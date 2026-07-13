@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>•  PORTFOLIO</title>
+
+  <!-- TAILWIND -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FONT -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- PARTICLES -->
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+    /* PARTICLE */
+
+    #tsparticles{
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:-10;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      backdrop-filter:blur(15px);
+      background:rgba(15,23,42,0.6);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* GLASS */
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* HERO */
+
+    .hero{
+
+      background:
+      radial-gradient(circle at top left,
+      rgba(34,211,238,0.15),
+      transparent 30%),
+
+      radial-gradient(circle at bottom right,
+      rgba(59,130,246,0.15),
+      transparent 30%);
+    }
+
+    /* FOTO */
+
+    .profile-img{
+
+      width:350px;
+      height:350px;
+
+      object-fit:cover;
+
+      border-radius:50%;
+
+      border:5px solid #22d3ee;
+
+      box-shadow:
+      0 0 60px rgba(34,211,238,0.7);
+
+      animation:float 5s ease-in-out infinite;
+
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-18px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* TYPING */
+
+    .typing{
+      overflow:hidden;
+      white-space:nowrap;
+      border-right:3px solid #22d3ee;
+      width:0;
+
+      animation:
+      typing 4s steps(30,end) forwards,
+      blink .8s infinite;
+    }
+
+    @keyframes typing{
+
+      from{
+        width:0;
+      }
+
+      to{
+        width:100%;
+      }
+
+    }
+
+    @keyframes blink{
+
+      50%{
+        border-color:transparent;
+      }
+
+    }
+
+    /* CARD */
+
+    .card{
+      transition:0.5s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+
+      content:'';
+
+      position:absolute;
+
+      top:-100%;
+      left:-100%;
+
+      width:200%;
+      height:200%;
+
+      background:
+      linear-gradient(
+      45deg,
+      transparent,
+      rgba(34,211,238,0.08),
+      transparent
+      );
+
+      transform:rotate(25deg);
+
+      transition:0.7s;
+    }
+
+    .card:hover::before{
+
+      top:100%;
+      left:100%;
+    }
+
+    .card:hover{
+
+      transform:
+      translateY(-12px)
+      scale(1.02);
+
+      box-shadow:
+      0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    /* SKILL */
+
+    .skill-bar{
+      width:100%;
+      height:12px;
+      background:#1e293b;
+      border-radius:30px;
+      overflow:hidden;
+      margin-top:15px;
+    }
+
+    .skill-fill{
+
+      height:100%;
+
+      background:
+      linear-gradient(to right,#06b6d4,#22d3ee);
+
+      border-radius:30px;
+    }
+
+    /* REVEAL */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(50px);
+      transition:1s;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* MOBILE */
+
+    .mobile-menu{
+      position:fixed;
+      top:0;
+      right:-100%;
+      width:300px;
+      height:100%;
+      background:#020617;
+      z-index:99999;
+      transition:0.5s;
+      padding:30px;
+    }
+
+    .mobile-menu.active{
+      right:0;
+    }
+
+    /* LOADER */
+
+    .loader{
+      position:fixed;
+      inset:0;
+      background:#020617;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:999999;
+      flex-direction:column;
+    }
+
+    .loader-circle{
+
+      width:100px;
+      height:100px;
+
+      border:5px solid #22d3ee;
+      border-top:5px solid transparent;
+
+      border-radius:50%;
+
+      animation:spin 1s linear infinite;
+    }
+
+    @keyframes spin{
+
+      100%{
+        transform:rotate(360deg);
+      }
+
+    }
+
+    /* SCROLLBAR */
+
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#22d3ee;
+      border-radius:20px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- PARTICLE -->
+
+  <div id="tsparticles"></div>
+
+  <!-- LOADER -->
+
+  <div id="loader" class="loader">
+
+    <div class="loader-circle"></div>
+
+    <h2 class="text-cyan-400 text-2xl font-bold mt-8">
+      Loading Portfolio...
+    </h2>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+
+  <div id="mobileMenu" class="mobile-menu">
+
+    <button
+    onclick="closeMenu()"
+    class="text-3xl absolute top-5 right-5">
+
+      ✖
+
+    </button>
+
+    <div class="flex flex-col gap-8 mt-20 text-xl">
+
+      <a href="#home">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#skill">Skill</a>
+      <a href="#project">Project</a>
+      <a href="#contact">Kontak</a>
+
+    </div>
+
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar fixed top-0 left-0 w-full z-50">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="flex justify-between items-center h-20">
+
+        <h1 class="text-2xl font-bold text-cyan-400">
+          MyPortofolio
+        </h1>
+
+        <div class="hidden md:flex gap-8 font-medium">
+
+          <a href="#home" class="hover:text-cyan-400 transition">
+            Home
+          </a>
+
+          <a href="#about" class="hover:text-cyan-400 transition">
+            Tentang
+          </a>
+
+          <a href="#skill" class="hover:text-cyan-400 transition">
+            Skill
+          </a>
+
+          <a href="#project" class="hover:text-cyan-400 transition">
+            Project
+          </a>
+
+          <a href="#contact" class="hover:text-cyan-400 transition">
+            Kontak
+          </a>
+
+        </div>
+
+        <button
+        onclick="openMenu()"
+        class="md:hidden text-3xl">
+
+          ☰
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section
+  id="home"
+  class="hero min-h-screen flex items-center">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- TEXT -->
+
+        <div class="reveal">
+
+          <span class="bg-cyan-500/20 text-cyan-400 px-5 py-2 rounded-full text-sm font-semibold">
+            👨‍💻 Mahasiswa Teknologi Informasi
+          </span>
+
+          <h1 class="text-5xl lg:text-7xl font-bold mt-8 leading-tight">
+
+            Halo,
+            <br>
+
+            Saya
+            <br>
+
+            <span class="text-cyan-400">
+              Heri Suwandana
+            </span>
+
+          </h1>
+
+          <h2 class="typing text-2xl text-gray-300 mt-6">
+            Web Developer • AI Enthusiast • UI Designer
+          </h2>
+
+          <p class="text-gray-400 text-lg leading-relaxed mt-8 max-w-xl">
+
+            Saya mahasiswa yang fokus membangun website modern,
+            project Artificial Intelligence,
+            dan UI/UX Design
+
+          </p>
+
+          <div class="flex flex-wrap gap-5 mt-10">
+
+            <a href="#project"
+            class="bg-cyan-500 hover:bg-cyan-600 transition px-8 py-4 rounded-2xl font-bold">
+
+              🚀 Explore Project
+
+            </a>
+
+            <a href="#contact"
+            class="glass hover:bg-white/10 transition px-8 py-4 rounded-2xl font-bold">
+
+              📩 Contact Me
+
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- FOTO -->
+
+        <div class="flex justify-center reveal">
+
+          <img
+          src="herii.jpeg"
+          class="profile-img">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about" class="py-24">
+
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="glass rounded-[40px] p-12 reveal">
+
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+          <div>
+
+            <span class="text-cyan-400 uppercase tracking-widest text-sm font-semibold">
+              Tentang Saya
+            </span>
+
+            <h2 class="text-5xl font-bold mt-5">
+              Creative IT Student
+            </h2>
+
+          </div>
+
+          <p class="text-gray-400 text-lg leading-relaxed">
+
+            Saya mahasiswa Universitas Pembangunan Panca Budi
+            yang aktif mempelajari Web Development,
+            Artificial Intelligence,
+            dan desain antarmuka modern.
+            Saya suka membangun project kreatif
+            dengan tampilan futuristik.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILL -->
+
+  <section id="skill" class="py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+
+        <span class="text-cyan-400 uppercase tracking-widest text-sm font-semibold">
+          Skill
+        </span>
+
+        <h2 class="text-5xl font-bold mt-4">
+          Kemampuan Saya
+        </h2>
+
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- SKILL -->
+
+        <div class="glass rounded-3xl p-8 card reveal">
+
+          <div class="flex justify-between">
+
+            <h3 class="text-2xl font-bold">
+              HTML
+            </h3>
+
+            <span class="text-cyan-400">
+              95%
+            </span>
+
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-fill" style="width:95%"></div>
+          </div>
+
+        </div>
+
+        <!-- SKILL -->
+
+        <div class="glass rounded-3xl p-8 card reveal">
+
+          <div class="flex justify-between">
+
+            <h3 class="text-2xl font-bold">
+              CSS
+            </h3>
+
+            <span class="text-cyan-400">
+              90%
+            </span>
+
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-fill" style="width:90%"></div>
+          </div>
+
+        </div>
+
+        <!-- SKILL -->
+
+        <div class="glass rounded-3xl p-8 card reveal">
+
+          <div class="flex justify-between">
+
+            <h3 class="text-2xl font-bold">
+              JavaScript
+            </h3>
+
+            <span class="text-cyan-400">
+              85%
+            </span>
+
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-fill" style="width:85%"></div>
+          </div>
+
+        </div>
+
+        <!-- SKILL -->
+
+        <div class="glass rounded-3xl p-8 card reveal">
+
+          <div class="flex justify-between">
+
+            <h3 class="text-2xl font-bold">
+              Artificial Intelligence
+            </h3>
+
+            <span class="text-cyan-400">
+              80%
+            </span>
+
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-fill" style="width:80%"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT -->
+
+  <section id="project" class="py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+
+        <span class="text-cyan-400 uppercase tracking-widest text-sm font-semibold">
+          My Projects
+        </span>
+
+        <h2 class="text-5xl font-bold mt-4">
+          Project Kuliah Saya
+        </h2>
+
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- PROJECT -->
+
+        <div class="glass rounded-3xl overflow-hidden card reveal">
+
+          <img
+          src="Ai.jpeg"
+          class="w-full h-60 object-cover">
+
+          <div class="p-6">
+
+            <h3 class="text-2xl font-bold">
+              Sistem AI Prediksi Mahasiswa Pintar
+            </h3>
+
+            <p class="text-gray-400 mt-4">
+              Website AI berbasis TensorFlow.js.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- PROJECT -->
+
+        <div class="glass rounded-3xl overflow-hidden card reveal">
+
+          <img
+          src="Galih.jpeg"
+          class="w-full h-60 object-cover">
+
+          <div class="p-6">
+
+            <h3 class="text-2xl font-bold">
+              Website Coffee Shop
+            </h3>
+
+            <p class="text-gray-400 mt-4">
+              Landing page modern cafe interaktif.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- PROJECT -->
+
+        <div class="glass rounded-3xl overflow-hidden card reveal">
+
+          <img
+          src="Ai Search.jpeg"
+          class="w-full h-60 object-cover">
+
+          <div class="p-6">
+
+            <h3 class="text-2xl font-bold">
+              Ai Search
+            </h3>
+
+            <p class="text-gray-400 mt-4">
+              The Future of Search
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="py-24">
+
+    <div class="max-w-5xl mx-auto px-6 text-center">
+
+      <span class="text-cyan-400 uppercase tracking-widest text-sm font-semibold">
+        Kontak
+      </span>
+
+      <h2 class="text-5xl font-bold mt-4">
+        Hubungi Saya
+      </h2>
+
+      <div class="glass rounded-[40px] p-12 mt-12 reveal">
+
+        <div class="flex justify-center gap-8 text-4xl">
+
+          <!-- INSTAGRAM -->
+
+          <a
+          href="https://instagram.com/"
+          target="_blank"
+          class="hover:text-pink-400 transition">
+
+            <i class="fa-brands fa-instagram"></i>
+
+          </a>
+
+          <!-- GITHUB -->
+
+          <a
+          href="https://github.com/usernamegithub"
+          target="_blank"
+          class="hover:text-cyan-400 transition">
+
+            <i class="fa-brands fa-github"></i>
+
+          </a>
+
+          <!-- LINKEDIN -->
+
+          <a
+          href="https://linkedin.com/in/usernamelinkedin"
+          target="_blank"
+          class="hover:text-blue-400 transition">
+
+            <i class="fa-brands fa-linkedin"></i>
+
+          </a>
+
+          <!-- WHATSAPP -->
+
+          <a
+          href="https://wa.me/"
+          target="_blank"
+          class="hover:text-green-400 transition">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="py-8 text-center border-t border-white/10">
+
+    <p class="text-gray-500">
+      © 2026 PORTFOLIO 🚀
+    </p>
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    /* LOADER */
+
+    window.onload = function(){
+
+      setTimeout(()=>{
+
+        document
+        .getElementById('loader')
+        .style.display = 'none';
+
+      },1500);
+
+    }
+
+    /* MOBILE MENU */
+
+    function openMenu(){
+
+      document
+      .getElementById('mobileMenu')
+      .classList.add('active');
+
+    }
+
+    function closeMenu(){
+
+      document
+      .getElementById('mobileMenu')
+      .classList.remove('active');
+
+    }
+
+    /* REVEAL */
+
+    window.addEventListener('scroll',reveal);
+
+    function reveal(){
+
+      let reveals =
+      document.querySelectorAll('.reveal');
+
+      for(let i = 0; i < reveals.length; i++){
+
+        let windowHeight =
+        window.innerHeight;
+
+        let revealTop =
+        reveals[i].getBoundingClientRect().top;
+
+        let revealPoint = 100;
+
+        if(revealTop < windowHeight - revealPoint){
+
+          reveals[i].classList.add('active');
+
+        }
+
+      }
+
+    }
+
+    /* PARTICLES */
+
+    tsParticles.load("tsparticles", {
+  background: {
+    color: "transparent"
+  },
+
+  particles: {
+    number: {
+      value: 80
+    },
+
+    color: {
+      value: ["#8b5cf6", "#ec4899", "#3b82f6"]
+    },
+
+    shape: {
+      type: "circle"
+    },
+
+    opacity: {
+      value: 0.5
+    },
+
+    size: {
+      value: { min: 2, max: 6 }
+    },
+
+    move: {
+      enable: true,
+      speed: 1.5,
+      direction: "none",
+      outModes: {
+        default: "bounce"
+      }
+    },
+
+    links: {
+      enable: true,
+      distance: 140,
+      color: "#8b5cf6",
+      opacity: 0.25,
+      width: 1
+    }
+  },
+
+  interactivity: {
+    events: {
+      onHover: {
+        enable: true,
+        mode: "grab"
+      },
+
+      onClick: {
+        enable: true,
+        mode: "push"
+      }
+    },
+
+    modes: {
+      grab: {
+        distance: 180
+      },
+
+      push: {
+        quantity: 5
+      }
+    }
+  }
+});
+
+  </script>
+
+</body>
+</html>
